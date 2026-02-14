@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>WTIF Global · DASHBOARD Y'UMUKORESHA</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #1877f2;
+      --whatsapp: #25D366;
+      --instagram: #e4405f;
+      --twitter: #1da1f2;
+      --facebook: #1877f2;
+      --bg: #f0f2f5;
+      --bg-secondary: #ffffff;
+      --text: #1e293b;
+      --text-soft: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+      --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.1);
+      --success: #31a24c;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --glass: rgba(255,255,255,0.95);
+    }
+
+    .dark-mode {
+      --bg: #0b1120;
+      --bg-secondary: #1e293b;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --border: #334155;
+      --glass: rgba(30,41,59,0.95);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: all 0.3s ease;
+    }
+
+    /* ========== AUTH STYLES ========== */
+    .auth-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1877f2, #25D366, #e4405f, #1da1f2);
+      padding: 20px;
+    }
+
+    .auth-card {
+      background: white;
+      border-radius: 30px;
+      padding: 48px 40px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: var(--shadow-lg);
+      animation: fadeIn 0.5s ease;
+    }
+
+    .dark-mode .auth-card {
+      background: #1e293b;
+    }
+
+    .auth-logo {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .auth-logo h1 {
+      font-size: 52px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #1877f2, #25D366, #e4405f, #1da1f2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    /* ========== DASHBOARD STYLES ========== */
+    .dashboard-container {
+      display: none;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .dashboard-container.active {
+      display: block;
+    }
+
+    /* Dashboard Header */
+    .dashboard-header {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 30px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .welcome-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .user-welcome {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .welcome-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--primary), var(--instagram));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 36px;
+      position: relative;
+    }
+
+    .online-badge-large {
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      width: 18px;
+      height: 18px;
+      background: var(--success);
+      border: 3px solid var(--bg-secondary);
+      border-radius: 50%;
+    }
+
+    .welcome-text h2 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .welcome-text p {
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: var(--bg-secondary);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .stat-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .stat-icon.posts { background: rgba(24,119,242,0.1); color: var(--primary); }
+    .stat-icon.followers { background: rgba(228,64,95,0.1); color: var(--instagram); }
+    .stat-icon.following { background: rgba(37,211,102,0.1); color: var(--whatsapp); }
+    .stat-icon.engagement { background: rgba(29,161,242,0.1); color: var(--twitter); }
+
+    .stat-info h4 {
+      font-size: 14px;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+
+    .stat-info span {
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    /* Dashboard Tabs */
+    .dashboard-tabs {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+
+    .dashboard-tab {
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dashboard-tab:hover {
+      background: var(--bg);
+    }
+
+    .dashboard-tab.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Dashboard Content */
+    .dashboard-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    /* Profile Card */
+    .profile-card {
+      background: var(--bg-secondary);
+      border-radius: 24px;
+      padding: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .profile-avatar-large {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--primary), var(--instagram));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 42px;
+    }
+
+    .profile-info h3 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .profile-bio {
+      background: var(--bg);
+      padding: 16px;
+      border-radius: 16px;
+      margin: 16px 0;
+      line-height: 1.6;
+    }
+
+    .edit-profile-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .edit-profile-btn:hover {
+      background: #166fe5;
+      transform: translateY(-2px);
+    }
+
+    /* Social Platforms Status */
+    .platforms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .platform-card {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .platform-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .platform-icon.whatsapp { background: rgba(37,211,102,0.1); color: var(--whatsapp); }
+    .platform-icon.instagram { background: rgba(228,64,95,0.1); color: var(--instagram); }
+    .platform-icon.facebook { background: rgba(24,119,242,0.1); color: var(--facebook); }
+    .platform-icon.twitter { background: rgba(29,161,242,0.1); color: var(--twitter); }
+
+    .platform-info h5 {
+      font-size: 14px;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+
+    .platform-info p {
+      font-weight: 600;
+    }
+
+    .platform-status {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+    }
+
+    .status-connected { color: var(--success); }
+    .status-disconnected { color: var(--text-soft); }
+
+    /* Recent Activity */
+    .activity-list {
+      background: var(--bg-secondary);
+      border-radius: 24px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      height: 100%;
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .activity-item:last-child {
+      border-bottom: none;
+    }
+
+    .activity-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .activity-details {
+      flex: 1;
+    }
+
+    .activity-text {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .activity-time {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    /* Quick Actions */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .quick-action-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .quick-action-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .quick-action-btn i {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .quick-action-btn span {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* User Info Card */
+    .user-info-card {
+      background: linear-gradient(145deg, var(--primary), var(--instagram));
+      border-radius: 24px;
+      padding: 24px;
+      color: white;
+      margin-top: 24px;
+    }
+
+    .user-stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .user-stat-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 1024px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .dashboard-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .welcome-section {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .quick-actions {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .platforms-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Language Selector */
+    .language-selector {
+      display: flex;
+      gap: 8px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 40px;
+      margin-bottom: 30px;
+    }
+
+    .lang-btn {
+      padding: 8px 16px;
+      border-radius: 30px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      flex: 1;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Auth Inputs */
+    .auth-input {
+      width: 100%;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+    }
+
+    .auth-input:focus {
+      border-color: var(--primary);
+      outline: none;
+    }
+
+    .auth-tab {
+      flex: 1;
+      text-align: center;
+      padding: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 12px;
+      transition: all 0.2s;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- ========== AUTHENTICATION SECTION ========== -->
+    <div id="auth-section" class="auth-container">
+      <div class="auth-card">
+        <div class="auth-logo">
+          <h1>WTIF</h1>
+          <div style="color: var(--text-soft);">Where The Internet Friends</div>
+        </div>
+
+        <!-- Language Selector -->
+        <div class="language-selector">
+          <button class="lang-btn active" onclick="WTIF.changeLanguage('rw')">Kinyarwanda</button>
+          <button class="lang-btn" onclick="WTIF.changeLanguage('en')">English</button>
+          <button class="lang-btn" onclick="WTIF.changeLanguage('fr')">Français</button>
+          <button class="lang-btn" onclick="WTIF.changeLanguage('sw')">Kiswahili</button>
+        </div>
+
+        <div class="auth-tabs" style="display: flex; gap: 16px; margin-bottom: 24px;">
+          <div id="login-tab" class="auth-tab" style="background: var(--primary); color: white;" onclick="WTIF.switchAuthTab('login')">Injira</div>
+          <div id="signup-tab" class="auth-tab" style="background: var(--bg); color: var(--text);" onclick="WTIF.switchAuthTab('signup')">Iyandikishe</div>
+        </div>
+
+        <div id="auth-error" style="background: #fee2e2; color: #dc2626; padding: 12px; border-radius: 12px; margin-bottom: 16px; display: none;"></div>
+
+        <!-- LOGIN FORM -->
+        <div id="login-form" class="auth-form">
+          <input type="email" id="login-email" class="auth-input" placeholder="Imeyili">
+          <input type="password" id="login-password" class="auth-input" placeholder="Ijambo banga">
+          <button onclick="WTIF.login()" style="width: 100%; padding: 16px; background: var(--primary); color: white; border: none; border-radius: 16px; font-size: 18px; font-weight: 700; cursor: pointer; margin-bottom: 16px;">Injira</button>
+          
+          <div style="text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border);">
+            <div style="font-size: 13px; color: var(--text-soft); margin-bottom: 12px;">📱 Koresha konti z'igerageza:</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <div style="background: var(--bg); padding: 12px; border-radius: 12px; font-size: 12px;">
+                <strong>Alex Rivera</strong><br>
+                alex@wtif.com / 123456
+              </div>
+              <div style="background: var(--bg); padding: 12px; border-radius: 12px; font-size: 12px;">
+                <strong>Marie Claire</strong><br>
+                marie@wtif.com / 123456
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIGNUP FORM -->
+        <div id="signup-form" class="auth-form" style="display: none;">
+          <input type="text" id="signup-name" class="auth-input" placeholder="Izina ry'uzuye">
+          <input type="text" id="signup-username" class="auth-input" placeholder="Username">
+          <input type="email" id="signup-email" class="auth-input" placeholder="Imeyili">
+          <input type="password" id="signup-password" class="auth-input" placeholder="Ijambo banga">
+          <input type="password" id="signup-confirm" class="auth-input" placeholder="Emeza ijambo banga">
+          <button onclick="WTIF.signup()" style="width: 100%; padding: 16px; background: var(--primary); color: white; border: none; border-radius: 16px; font-size: 18px; font-weight: 700; cursor: pointer;">Iyandikishe</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== USER DASHBOARD SECTION ========== -->
+    <div id="dashboard-section" class="dashboard-container">
+      <!-- Dashboard Header -->
+      <div class="dashboard-header">
+        <div class="welcome-section">
+          <div class="user-welcome">
+            <div class="welcome-avatar" id="dashboard-avatar">
+              <span id="dashboard-avatar-text">A</span>
+              <span class="online-badge-large"></span>
+            </div>
+            <div class="welcome-text">
+              <h2 id="welcome-message">Muraho, Alex! 👋</h2>
+              <p id="user-bio-display"><i class="fas fa-map-marker-alt"></i> Digital nomad · WTIF Global</p>
+            </div>
+          </div>
+          <div>
+            <button onclick="WTIF.logout()" style="padding: 12px 24px; background: var(--danger); color: white; border: none; border-radius: 30px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+              <i class="fas fa-sign-out-alt"></i> <span id="logout-text">Sohoka</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon posts">
+              <i class="fas fa-pen"></i>
+            </div>
+            <div class="stat-info">
+              <h4 id="stat-posts-label">Ibyandiko</h4>
+              <span id="stat-posts-value">1,245</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon followers">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+              <h4 id="stat-followers-label">Abakurikira</h4>
+              <span id="stat-followers-value">45.6K</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon following">
+              <i class="fas fa-user-plus"></i>
+            </div>
+            <div class="stat-info">
+              <h4 id="stat-following-label">Abayoboke</h4>
+              <span id="stat-following-value">2,340</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon engagement">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="stat-info">
+              <h4 id="stat-engagement-label">Engagement</h4>
+              <span id="stat-engagement-value">4.8%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Tabs -->
+        <div class="dashboard-tabs">
+          <div class="dashboard-tab active" onclick="WTIF.switchDashboardTab('overview')">
+            <i class="fas fa-chart-pie"></i>
+            <span id="tab-overview">Incamake</span>
+          </div>
+          <div class="dashboard-tab" onclick="WTIF.switchDashboardTab('activity')">
+            <i class="fas fa-history"></i>
+            <span id="tab-activity">Ibikorwa</span>
+          </div>
+          <div class="dashboard-tab" onclick="WTIF.switchDashboardTab('settings')">
+            <i class="fas fa-cog"></i>
+            <span id="tab-settings">Igenamiterere</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Main Content - NO CHART -->
+      <div class="dashboard-content">
+        <!-- Left Column - Profile & Platforms -->
+        <div>
+          <!-- Profile Card -->
+          <div class="profile-card">
+            <div class="profile-header">
+              <div class="profile-avatar-large" id="profile-avatar-large">
+                <span id="profile-avatar-text">A</span>
+              </div>
+              <div class="profile-info">
+                <h3 id="profile-name">Alex Rivera</h3>
+                <p id="profile-username" style="color: var(--text-soft);">@alex.global</p>
+                <p style="display: flex; align-items: center; gap: 4px; margin-top: 8px;">
+                  <i class="fas fa-calendar"></i> 
+                  <span id="profile-joined">Yinjiye: Mutarama 2024</span>
+                </p>
+              </div>
+            </div>
+            
+            <div class="profile-bio" id="profile-bio">
+              Digital nomad 🌍 | WTIF Global Founder | Ndi mu rugendo ndimo guhuza abantu ku isi yose 🚀
+            </div>
+            
+            <div style="display: flex; gap: 16px;">
+              <button class="edit-profile-btn" onclick="WTIF.editProfile()">
+                <i class="fas fa-edit"></i> <span id="edit-profile-btn">Hindura Profili</span>
+              </button>
+              <button class="edit-profile-btn" style="background: var(--bg); color: var(--text);" onclick="WTIF.shareProfile()">
+                <i class="fas fa-share"></i> <span id="share-profile-btn">Sangira</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Social Platforms Status -->
+          <div class="profile-card" style="margin-top: 24px;">
+            <h3 style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+              <i class="fas fa-link" style="color: var(--primary);"></i>
+              <span id="connected-platforms">Imiyoboro Ihujwe</span>
+            </h3>
+            <div class="platforms-grid">
+              <div class="platform-card">
+                <div class="platform-icon whatsapp">
+                  <i class="fab fa-whatsapp"></i>
+                </div>
+                <div class="platform-info">
+                  <h5>WhatsApp</h5>
+                  <div class="platform-status">
+                    <span class="status-connected">●</span> Ihujwe
+                  </div>
+                  <p style="font-size: 12px; margin-top: 4px;">+250 789 123 456</p>
+                </div>
+              </div>
+              <div class="platform-card">
+                <div class="platform-icon instagram">
+                  <i class="fab fa-instagram"></i>
+                </div>
+                <div class="platform-info">
+                  <h5>Instagram</h5>
+                  <div class="platform-status">
+                    <span class="status-connected">●</span> Ihujwe
+                  </div>
+                  <p style="font-size: 12px; margin-top: 4px;">@alex.global</p>
+                </div>
+              </div>
+              <div class="platform-card">
+                <div class="platform-icon facebook">
+                  <i class="fab fa-facebook"></i>
+                </div>
+                <div class="platform-info">
+                  <h5>Facebook</h5>
+                  <div class="platform-status">
+                    <span class="status-connected">●</span> Ihujwe
+                  </div>
+                  <p style="font-size: 12px; margin-top: 4px;">Alex Rivera</p>
+                </div>
+              </div>
+              <div class="platform-card">
+                <div class="platform-icon twitter">
+                  <i class="fab fa-twitter"></i>
+                </div>
+                <div class="platform-info">
+                  <h5>Twitter</h5>
+                  <div class="platform-status">
+                    <span class="status-connected">●</span> Ihujwe
+                  </div>
+                  <p style="font-size: 12px; margin-top: 4px;">@alexglobal</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- User Info Card -->
+          <div class="user-info-card">
+            <h3 style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px; color: white;">
+              <i class="fas fa-id-card"></i>
+              <span id="user-info-title">Amakuru Yihariye</span>
+            </h3>
+            <div class="user-stat-row">
+              <span><i class="fas fa-envelope"></i> Imeyili</span>
+              <span style="font-weight: 600;" id="user-email">alex@wtif.com</span>
+            </div>
+            <div class="user-stat-row">
+              <span><i class="fas fa-phone"></i> Telefoni</span>
+              <span style="font-weight: 600;">+250 788 123 456</span>
+            </div>
+            <div class="user-stat-row">
+              <span><i class="fas fa-map-marker-alt"></i> Aho utuye</span>
+              <span style="font-weight: 600;" id="user-location">Kigali, Rwanda</span>
+            </div>
+            <div class="user-stat-row">
+              <span><i class="fas fa-globe"></i> Ururimi</span>
+              <span style="font-weight: 600;" id="user-language">Kinyarwanda</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column - Recent Activity -->
+        <div>
+          <div class="activity-list">
+            <h3 style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+              <i class="fas fa-clock" style="color: var(--primary);"></i>
+              <span id="recent-activity">Ibikorwa Biheruka</span>
+            </h3>
+            <div id="activity-items">
+              <!-- Activity items will be inserted here -->
+            </div>
+
+            <!-- Quick Actions -->
+            <div style="margin-top: 30px;">
+              <h3 style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+                <i class="fas fa-bolt" style="color: var(--warning);"></i>
+                <span id="quick-actions-title">Ibikorwa Byihuse</span>
+              </h3>
+              <div class="quick-actions">
+                <div class="quick-action-btn" onclick="WTIF.createPost()">
+                  <i class="fas fa-pen"></i>
+                  <span id="quick-post">Andika</span>
+                </div>
+                <div class="quick-action-btn" onclick="WTIF.createStory()">
+                  <i class="fas fa-circle"></i>
+                  <span id="quick-story">Inkuru</span>
+                </div>
+                <div class="quick-action-btn" onclick="WTIF.sendMessage()">
+                  <i class="fab fa-whatsapp"></i>
+                  <span id="quick-message">Ubutumwa</span>
+                </div>
+                <div class="quick-action-btn" onclick="WTIF.makeCall()">
+                  <i class="fas fa-phone"></i>
+                  <span id="quick-call">Guhamagara</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========== WTIF GLOBAL - FULL USER DASHBOARD (NO CHART) ==========
+    // Urubuga rukora WhatsApp, Instagram, Facebook, Twitter
+    // Dashboard y'umukoresha nyuma yo Kwinjira - NTA GRAFI
+    // ===============================================================
+
+    const WTIF = {
+      // ========== USERS DATABASE ==========
+      users: [
+        {
+          id: 'u1',
+          fullName: 'Alex Rivera',
+          username: '@alex.global',
+          email: 'alex@wtif.com',
+          password: '123456',
+          avatar: 'A',
+          bio: 'Digital nomad 🌍 | WTIF Global Founder | Ndi mu rugendo ndimo guhuza abantu ku isi yose 🚀',
+          posts: 1245,
+          followers: 45600,
+          following: 2340,
+          engagement: 4.8,
+          joined: 'Mutarama 2024',
+          location: 'Kigali, Rwanda',
+          phone: '+250 788 123 456',
+          language: 'rw',
+          platforms: {
+            whatsapp: true,
+            instagram: true,
+            facebook: true,
+            twitter: true
+          }
+        },
+        {
+          id: 'u2',
+          fullName: 'Marie Claire',
+          username: '@marie.rw',
+          email: 'marie@wtif.com',
+          password: '123456',
+          avatar: 'M',
+          bio: 'Kigali, Rwanda 🇷🇼 | Tech Enthusiast | Nkunda ikoranabuhanga',
+          posts: 892,
+          followers: 78900,
+          following: 1234,
+          engagement: 6.2,
+          joined: 'Gashyantare 2024',
+          location: 'Kigali, Rwanda',
+          phone: '+250 789 456 123',
+          language: 'rw',
+          platforms: {
+            whatsapp: true,
+            instagram: true,
+            facebook: false,
+            twitter: true
+          }
+        },
+        {
+          id: 'u3',
+          fullName: 'John Kamau',
+          username: '@john.ke',
+          email: 'john@wtif.com',
+          password: '123456',
+          avatar: 'J',
+          bio: 'Nairobi, Kenya 🇰🇪 | Developer | Building the future of social media',
+          posts: 2341,
+          followers: 123400,
+          following: 5678,
+          engagement: 7.1,
+          joined: 'Werurwe 2024',
+          location: 'Nairobi, Kenya',
+          phone: '+254 712 345 678',
+          language: 'en',
+          platforms: {
+            whatsapp: true,
+            instagram: true,
+            facebook: true,
+            twitter: true
+          }
+        }
+      ],
+
+      currentUser: null,
+      currentLanguage: 'rw',
+
+      // ========== TRANSLATIONS ==========
+      translations: {
+        rw: {
+          welcome: 'Muraho, {name}! 👋',
+          logout: 'Sohoka',
+          posts: 'Ibyandiko',
+          followers: 'Abakurikira',
+          following: 'Abayoboke',
+          engagement: 'Engagement',
+          overview: 'Incamake',
+          activity: 'Ibikorwa',
+          settings: 'Igenamiterere',
+          editProfile: 'Hindura Profili',
+          shareProfile: 'Sangira',
+          joined: 'Yinjiye',
+          bio: 'Ibiranga',
+          connectedPlatforms: 'Imiyoboro Ihujwe',
+          recentActivity: 'Ibikorwa Biheruka',
+          quickActions: 'Ibikorwa Byihuse',
+          quickPost: 'Andika',
+          quickStory: 'Inkuru',
+          quickMessage: 'Ubutumwa',
+          quickCall: 'Guhamagara',
+          userInfo: 'Amakuru Yihariye',
+          email: 'Imeyili',
+          phone: 'Telefoni',
+          location: 'Aho utuye',
+          language: 'Ururimi'
+        },
+        en: {
+          welcome: 'Welcome, {name}! 👋',
+          logout: 'Logout',
+          posts: 'Posts',
+          followers: 'Followers',
+          following: 'Following',
+          engagement: 'Engagement',
+          overview: 'Overview',
+          activity: 'Activity',
+          settings: 'Settings',
+          editProfile: 'Edit Profile',
+          shareProfile: 'Share',
+          joined: 'Joined',
+          bio: 'Bio',
+          connectedPlatforms: 'Connected Platforms',
+          recentActivity: 'Recent Activity',
+          quickActions: 'Quick Actions',
+          quickPost: 'Write',
+          quickStory: 'Story',
+          quickMessage: 'Message',
+          quickCall: 'Call',
+          userInfo: 'Personal Info',
+          email: 'Email',
+          phone: 'Phone',
+          location: 'Location',
+          language: 'Language'
+        },
+        fr: {
+          welcome: 'Bonjour, {name}! 👋',
+          logout: 'Déconnexion',
+          posts: 'Publications',
+          followers: 'Abonnés',
+          following: 'Abonnements',
+          engagement: 'Engagement',
+          overview: 'Aperçu',
+          activity: 'Activité',
+          settings: 'Paramètres',
+          editProfile: 'Modifier le profil',
+          shareProfile: 'Partager',
+          joined: 'Inscrit',
+          bio: 'Bio',
+          connectedPlatforms: 'Plateformes connectées',
+          recentActivity: 'Activité récente',
+          quickActions: 'Actions rapides',
+          quickPost: 'Écrire',
+          quickStory: 'Story',
+          quickMessage: 'Message',
+          quickCall: 'Appel',
+          userInfo: 'Infos personnelles',
+          email: 'Email',
+          phone: 'Téléphone',
+          location: 'Localisation',
+          language: 'Langue'
+        },
+        sw: {
+          welcome: 'Karibu, {name}! 👋',
+          logout: 'Toka',
+          posts: 'Machapisho',
+          followers: 'Wafuasi',
+          following: 'Anayefuata',
+          engagement: 'Mahusiano',
+          overview: 'Muhtasari',
+          activity: 'Shughuli',
+          settings: 'Mipangilio',
+          editProfile: 'Hariri Profaili',
+          shareProfile: 'Shiriki',
+          joined: 'Alijiunga',
+          bio: 'Wasifu',
+          connectedPlatforms: 'Mitandao Iliyounganishwa',
+          recentActivity: 'Shughuli za Hivi Karibuni',
+          quickActions: 'Vitendo vya Haraka',
+          quickPost: 'Andika',
+          quickStory: 'Hadithi',
+          quickMessage: 'Ujumbe',
+          quickCall: 'Piga simu',
+          userInfo: 'Maelezo ya Kibinafsi',
+          email: 'Barua pepe',
+          phone: 'Simu',
+          location: 'Mahali',
+          language: 'Lugha'
+        }
+      },
+
+      // ========== INITIALIZATION ==========
+      init() {
+        this.initStorage();
+        this.checkAuth();
+        this.initEventListeners();
+      },
+
+      initStorage() {
+        if (!localStorage.getItem('wtif_users')) {
+          localStorage.setItem('wtif_users', JSON.stringify(this.users));
+        }
+      },
+
+      checkAuth() {
+        const savedUser = localStorage.getItem('wtif_currentUser');
+        if (savedUser) {
+          this.currentUser = JSON.parse(savedUser);
+          this.currentLanguage = this.currentUser.language || 'rw';
+          this.showDashboard();
+          this.initDashboard();
+        }
+      },
+
+      // ========== AUTHENTICATION ==========
+      switchAuthTab(tab) {
+        const loginTab = document.getElementById('login-tab');
+        const signupTab = document.getElementById('signup-tab');
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        
+        if (tab === 'login') {
+          loginTab.style.background = 'var(--primary)';
+          loginTab.style.color = 'white';
+          signupTab.style.background = 'var(--bg)';
+          signupTab.style.color = 'var(--text)';
+          loginForm.style.display = 'block';
+          signupForm.style.display = 'none';
+        } else {
+          loginTab.style.background = 'var(--bg)';
+          loginTab.style.color = 'var(--text)';
+          signupTab.style.background = 'var(--primary)';
+          signupTab.style.color = 'white';
+          loginForm.style.display = 'none';
+          signupForm.style.display = 'block';
+        }
+        
+        document.getElementById('auth-error').style.display = 'none';
+      },
+
+      showError(message) {
+        const errorEl = document.getElementById('auth-error');
+        errorEl.style.display = 'block';
+        errorEl.textContent = message;
+      },
+
+      login() {
+        const email = document.getElementById('login-email').value;
+        const password = document.getElementById('login-password').value;
+        
+        if (!email || !password) {
+          this.showError('Oya: Andika imeyili n\'ijambo banga');
+          return;
+        }
+        
+        const users = JSON.parse(localStorage.getItem('wtif_users'));
+        const user = users.find(u => u.email === email && u.password === password);
+        
+        if (user) {
+          this.currentUser = user;
+          localStorage.setItem('wtif_currentUser', JSON.stringify(user));
+          this.currentLanguage = user.language || 'rw';
+          this.showDashboard();
+          this.initDashboard();
+        } else {
+          this.showError('Oya: Imeyili cyangwa ijambo banga sibyo');
+        }
+      },
+
+      signup() {
+        const fullName = document.getElementById('signup-name').value;
+        const username = document.getElementById('signup-username').value;
+        const email = document.getElementById('signup-email').value;
+        const password = document.getElementById('signup-password').value;
+        const confirm = document.getElementById('signup-confirm').value;
+        
+        if (!fullName || !username || !email || !password || !confirm) {
+          this.showError('Oya: Uzuza ibisabwa byose');
+          return;
+        }
+        
+        if (password !== confirm) {
+          this.showError('Oya: Ijambo banga ritandukanye');
+          return;
+        }
+        
+        const users = JSON.parse(localStorage.getItem('wtif_users'));
+        
+        if (users.find(u => u.email === email)) {
+          this.showError('Oya: Imeyili isanzwe ikoreshwa');
+          return;
+        }
+        
+        if (users.find(u => u.username === '@' + username.replace('@', ''))) {
+          this.showError('Oya: Username isanzwe ikoreshwa');
+          return;
+        }
+        
+        const newUser = {
+          id: 'u' + Date.now(),
+          fullName: fullName,
+          username: '@' + username.replace('@', ''),
+          email: email,
+          password: password,
+          avatar: fullName[0].toUpperCase(),
+          bio: 'Mushya kuri WTIF Global!',
+          posts: 0,
+          followers: 0,
+          following: 0,
+          engagement: 0,
+          joined: new Date().toLocaleDateString('rw', { month: 'long', year: 'numeric' }),
+          location: 'Kigali, Rwanda',
+          phone: '+250 700 000 000',
+          language: 'rw',
+          platforms: {
+            whatsapp: false,
+            instagram: false,
+            facebook: false,
+            twitter: false
+          }
+        };
+        
+        users.push(newUser);
+        localStorage.setItem('wtif_users', JSON.stringify(users));
+        
+        this.currentUser = newUser;
+        localStorage.setItem('wtif_currentUser', JSON.stringify(newUser));
+        
+        this.showDashboard();
+        this.initDashboard();
+      },
+
+      logout() {
+        localStorage.removeItem('wtif_currentUser');
+        this.currentUser = null;
+        document.getElementById('dashboard-section').classList.remove('active');
+        document.getElementById('auth-section').style.display = 'flex';
+      },
+
+      // ========== DASHBOARD ==========
+      showDashboard() {
+        document.getElementById('auth-section').style.display = 'none';
+        document.getElementById('dashboard-section').classList.add('active');
+      },
+
+      initDashboard() {
+        this.updateDashboardUI();
+        this.loadRecentActivity();
+        this.updateUIText();
+      },
+
+      updateDashboardUI() {
+        if (!this.currentUser) return;
+        
+        const user = this.currentUser;
+        
+        // Update avatar and name
+        document.getElementById('dashboard-avatar-text').textContent = user.avatar;
+        document.getElementById('profile-avatar-text').textContent = user.avatar;
+        document.getElementById('profile-name').textContent = user.fullName;
+        document.getElementById('profile-username').textContent = user.username;
+        document.getElementById('welcome-message').textContent = `Muraho, ${user.fullName}! 👋`;
+        document.getElementById('user-bio-display').innerHTML = `<i class="fas fa-map-marker-alt"></i> ${user.bio}`;
+        document.getElementById('profile-bio').textContent = user.bio;
+        document.getElementById('profile-joined').textContent = `Yinjiye: ${user.joined}`;
+        
+        // Update stats
+        document.getElementById('stat-posts-value').textContent = this.formatNumber(user.posts);
+        document.getElementById('stat-followers-value').textContent = this.formatNumber(user.followers);
+        document.getElementById('stat-following-value').textContent = this.formatNumber(user.following);
+        document.getElementById('stat-engagement-value').textContent = user.engagement + '%';
+        
+        // Update user info
+        document.getElementById('user-email').textContent = user.email;
+        document.getElementById('user-location').textContent = user.location || 'Kigali, Rwanda';
+        document.getElementById('user-language').textContent = 
+          user.language === 'rw' ? 'Kinyarwanda' : 
+          user.language === 'en' ? 'English' : 
+          user.language === 'fr' ? 'Français' : 'Kiswahili';
+      },
+
+      loadRecentActivity() {
+        const activities = [
+          { icon: 'fas fa-heart', text: 'Marie yakunze inyandiko yawe', time: '5m', color: '#ff6b6b' },
+          { icon: 'fas fa-comment', text: 'John yanditse igitekerezo', time: '12m', color: '#1877f2' },
+          { icon: 'fas fa-user-plus', text: 'Diane yakurikiye', time: '25m', color: '#31a24c' },
+          { icon: 'fab fa-whatsapp', text: 'WhatsApp: Ubutumwa bushya', time: '1h', color: '#25D366' },
+          { icon: 'fas fa-circle', text: 'Inkuru yawe yarebwe inshuro 234', time: '2h', color: '#e4405f' },
+          { icon: 'fas fa-share', text: 'Peter yasangiye inyandiko yawe', time: '3h', color: '#1877f2' }
+        ];
+        
+        const activityHtml = activities.map(a => `
+          <div class="activity-item">
+            <div class="activity-icon" style="color: ${a.color};">
+              <i class="${a.icon}"></i>
+            </div>
+            <div class="activity-details">
+              <div class="activity-text">${a.text}</div>
+              <div class="activity-time">${a.time} irihe</div>
+            </div>
+          </div>
+        `).join('');
+        
+        document.getElementById('activity-items').innerHTML = activityHtml;
+      },
+
+      // ========== LANGUAGE ==========
+      changeLanguage(lang) {
+        this.currentLanguage = lang;
+        
+        // Update active state
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.remove('active');
+          if (btn.textContent.toLowerCase().includes(lang === 'rw' ? 'kinyarwanda' : 
+                                                       lang === 'en' ? 'english' : 
+                                                       lang === 'fr' ? 'français' : 'kiswahili')) {
+            btn.classList.add('active');
+          }
+        });
+        
+        this.updateUIText();
+        
+        if (this.currentUser) {
+          this.currentUser.language = lang;
+          localStorage.setItem('wtif_currentUser', JSON.stringify(this.currentUser));
+        }
+      },
+
+      updateUIText() {
+        const t = this.translations[this.currentLanguage];
+        if (!t) return;
+        
+        // Update dashboard text
+        if (this.currentUser) {
+          document.getElementById('welcome-message').textContent = t.welcome.replace('{name}', this.currentUser.fullName);
+        }
+        
+        document.getElementById('logout-text').textContent = t.logout;
+        document.getElementById('stat-posts-label').textContent = t.posts;
+        document.getElementById('stat-followers-label').textContent = t.followers;
+        document.getElementById('stat-following-label').textContent = t.following;
+        document.getElementById('stat-engagement-label').textContent = t.engagement;
+        document.getElementById('tab-overview').textContent = t.overview;
+        document.getElementById('tab-activity').textContent = t.activity;
+        document.getElementById('tab-settings').textContent = t.settings;
+        document.getElementById('edit-profile-btn').textContent = t.editProfile;
+        document.getElementById('share-profile-btn').textContent = t.shareProfile;
+        document.getElementById('connected-platforms').textContent = t.connectedPlatforms;
+        document.getElementById('recent-activity').textContent = t.recentActivity;
+        document.getElementById('quick-actions-title').textContent = t.quickActions;
+        document.getElementById('quick-post').textContent = t.quickPost;
+        document.getElementById('quick-story').textContent = t.quickStory;
+        document.getElementById('quick-message').textContent = t.quickMessage;
+        document.getElementById('quick-call').textContent = t.quickCall;
+        document.getElementById('user-info-title').textContent = t.userInfo;
+      },
+
+      // ========== DASHBOARD ACTIONS ==========
+      switchDashboardTab(tab) {
+        document.querySelectorAll('.dashboard-tab').forEach(t => t.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+      },
+
+      editProfile() {
+        const newBio = prompt('Hindura ibiranga byawe:', this.currentUser.bio);
+        if (newBio) {
+          this.currentUser.bio = newBio;
+          document.getElementById('user-bio-display').innerHTML = `<i class="fas fa-map-marker-alt"></i> ${newBio}`;
+          document.getElementById('profile-bio').textContent = newBio;
+          
+          // Update in localStorage
+          const users = JSON.parse(localStorage.getItem('wtif_users'));
+          const index = users.findIndex(u => u.id === this.currentUser.id);
+          if (index !== -1) {
+            users[index].bio = newBio;
+            localStorage.setItem('wtif_users', JSON.stringify(users));
+            localStorage.setItem('wtif_currentUser', JSON.stringify(this.currentUser));
+          }
+        }
+      },
+
+      shareProfile() {
+        alert('Profili yawe yasangiwe ku isi yose! 🌍');
+      },
+
+      createPost() {
+        alert('Andika inyandiko nshya ✍️');
+      },
+
+      createStory() {
+        alert('Ongeraho inkuru nshya 📸');
+      },
+
+      sendMessage() {
+        alert('Ohereza ubutumwa bwa WhatsApp 💬');
+      },
+
+      makeCall() {
+        alert('Guhamagara... 📞');
+      },
+
+      // ========== UTILITIES ==========
+      formatNumber(num) {
+        if (num >= 1000000) return (num/1000000).toFixed(1) + 'M';
+        if (num >= 1000) return (num/1000).toFixed(1) + 'K';
+        return num.toString();
+      },
+
+      initEventListeners() {
+        // Add any additional event listeners here
+      }
+    };
+
+    // Initialize the app
+    window.onload = () => {
+      WTIF.init();
+    };
+
+    // Make WTIF globally available
+    window.WTIF = WTIF;
+  </script>
+</body>
+</html>
