@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - DomiX</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="admin-page">
+    <div id="app">
+        <nav class="navbar glass-card">
+            <div class="nav-container admin-nav">
+                <div class="nav-left">
+                    <a href="index.html" class="logo">DomiX Admin</a>
+                    <span class="admin-live-dot"><i class="fa fa-circle"></i> Live command center</span>
+                </div>
+                <div class="nav-icons">
+                    <a href="index.html" class="nav-icon" title="Home"><i class="fa fa-home"></i></a>
+                    <button class="admin-icon-btn" id="refresh-dashboard" title="Refresh dashboard"><i class="fa fa-rotate"></i></button>
+                    <button class="admin-icon-btn" id="theme-toggle" title="Toggle theme"><i class="fa fa-moon"></i></button>
+                    <div class="nav-profile">
+                        <img src="assets/images/default-profile.png" alt="Admin profile" id="nav-avatar">
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main class="admin-shell">
+            <aside class="admin-sidebar glass-card" aria-label="Admin modules">
+                <div class="admin-sidebar-title">Control Rooms</div>
+                <a href="#analytics" class="active"><i class="fa fa-chart-line"></i><span>Analytics</span></a>
+                <a href="#moderation"><i class="fa fa-shield-halved"></i><span>AI Moderation</span></a>
+                <a href="#users"><i class="fa fa-users-gear"></i><span>Users</span></a>
+                <a href="#money"><i class="fa fa-wallet"></i><span>Monetization</span></a>
+                <a href="#security"><i class="fa fa-lock"></i><span>Security</span></a>
+                <a href="#growth"><i class="fa fa-bullhorn"></i><span>Growth</span></a>
+                <a href="#enterprise"><i class="fa fa-server"></i><span>Enterprise</span></a>
+                <a href="#assistant"><i class="fa fa-robot"></i><span>AI Assistant</span></a>
+            </aside>
+
+            <section class="admin-workspace">
+                <header class="admin-hero glass-card">
+                    <div>
+                        <span class="eyebrow">Friday operations</span>
+                        <h1>DomiX Advanced Admin Dashboard</h1>
+                        <p>Monitor users, creators, money, moderation, security, live streams, recommendations, and growth systems from one command surface.</p>
+                    </div>
+                    <div class="admin-hero-actions">
+                        <button class="btn-primary"><i class="fa fa-bolt"></i> Run Health Scan</button>
+                        <button class="btn-outline"><i class="fa fa-download"></i> Export Report</button>
+                    </div>
+                </header>
+
+                <section class="admin-metric-grid" id="analytics" aria-label="Real-time platform analytics">
+                    <article class="admin-metric glass-card">
+                        <span>Total Users</span>
+                        <strong id="metric-users">0</strong>
+                        <small><i class="fa fa-arrow-up"></i> 12.4% this month</small>
+                    </article>
+                    <article class="admin-metric glass-card">
+                        <span>Active Online</span>
+                        <strong id="metric-active">0</strong>
+                        <small><i class="fa fa-signal"></i> real-time sessions</small>
+                    </article>
+                    <article class="admin-metric glass-card">
+                        <span>Posts Today</span>
+                        <strong id="metric-posts">0</strong>
+                        <small><i class="fa fa-video"></i> videos and stories</small>
+                    </article>
+                    <article class="admin-metric glass-card">
+                        <span>Watch Time</span>
+                        <strong id="metric-watch">0h</strong>
+                        <small><i class="fa fa-clock"></i> last 24 hours</small>
+                    </article>
+                    <article class="admin-metric glass-card">
+                        <span>Revenue</span>
+                        <strong id="metric-revenue">$0</strong>
+                        <small><i class="fa fa-dollar-sign"></i> ads, subs, gifts</small>
+                    </article>
+                    <article class="admin-metric glass-card danger">
+                        <span>Open Risks</span>
+                        <strong id="metric-risks">0</strong>
+                        <small><i class="fa fa-triangle-exclamation"></i> need review</small>
+                    </article>
+                </section>
+
+                <section class="admin-grid two-col">
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">Real-time charts</span>
+                                <h2>Platform Pulse</h2>
+                            </div>
+                            <div class="segmented-control" id="chart-tabs">
+                                <button class="active" data-chart="users">Users</button>
+                                <button data-chart="watch">Watch</button>
+                                <button data-chart="revenue">Revenue</button>
+                            </div>
+                        </div>
+                        <div class="bar-chart" id="pulse-chart"></div>
+                    </article>
+
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">Trending hashtags</span>
+                                <h2>Trend Radar</h2>
+                            </div>
+                        </div>
+                        <div class="trend-list" id="trend-list"></div>
+                    </article>
+                </section>
+
+                <section class="admin-grid three-col" id="moderation">
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">AI content moderation</span>
+                                <h2>Detection Queue</h2>
+                            </div>
+                        </div>
+                        <div class="moderation-grid" id="moderation-grid"></div>
+                    </article>
+
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">Video and media</span>
+                                <h2>Review Room</h2>
+                            </div>
+                        </div>
+                        <div id="media-review-list" class="compact-list"></div>
+                    </article>
+
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">Reports and appeals</span>
+                                <h2>Case Center</h2>
+                            </div>
+                        </div>
+                        <div id="reports-list" class="compact-list"></div>
+                    </article>
+                </section>
+
+                <section class="admin-grid two-col" id="users">
+                    <article class="admin-panel glass-card wide-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">User management system</span>
+                                <h2>Accounts, Devices, Roles</h2>
+                            </div>
+                            <button class="btn-outline"><i class="fa fa-user-plus"></i> Invite Admin</button>
+                        </div>
+                        <div class="admin-table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Status</th>
+                                        <th>Role</th>
+                                        <th>Followers</th>
+                                        <th>Devices</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="user-list-admin"></tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">Advanced roles</span>
+                                <h2>Permissions</h2>
+                            </div>
+                        </div>
+                        <div id="role-list" class="role-list"></div>
+                    </article>
+                </section>
+
+                <section class="admin-grid three-col" id="money">
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">Creator economy</span>
+                                <h2>Monetization</h2>
+                            </div>
+                        </div>
+                        <div class="money-grid" id="monetization-grid"></div>
+                    </article>
+
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">Ads and campaigns</span>
+                                <h2>Ad Manager</h2>
+                            </div>
+                        </div>
+                        <div id="ad-list" class="compact-list"></div>
+                    </article>
+
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">Wallet and payments</span>
+                                <h2>Transactions</h2>
+                            </div>
+                        </div>
+                        <div id="transaction-list" class="compact-list"></div>
+                    </article>
+                </section>
+
+                <section class="admin-grid three-col">
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">AI recommendation monitoring</span>
+                                <h2>Feed Ranking</h2>
+                            </div>
+                        </div>
+                        <div class="slider-stack">
+                            <label>Watch time weight <input type="range" value="72"></label>
+                            <label>Freshness boost <input type="range" value="58"></label>
+                            <label>Creator diversity <input type="range" value="64"></label>
+                        </div>
+                        <div class="compact-list" id="recommendation-list"></div>
+                    </article>
+
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">Live streaming</span>
+                                <h2>Stream Control</h2>
+                            </div>
+                        </div>
+                        <div id="stream-list" class="compact-list"></div>
+                    </article>
+
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">Messaging moderation</span>
+                                <h2>DM Safety</h2>
+                            </div>
+                        </div>
+                        <div id="message-risk-list" class="compact-list"></div>
+                    </article>
+                </section>
+
+                <section class="admin-grid three-col" id="security">
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">Security dashboard</span>
+                                <h2>Login Defense</h2>
+                            </div>
+                        </div>
+                        <div id="security-list" class="compact-list"></div>
+                    </article>
+
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">Fraud detection</span>
+                                <h2>Manipulation Watch</h2>
+                            </div>
+                        </div>
+                        <div id="fraud-list" class="compact-list"></div>
+                    </article>
+
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">Audit logs</span>
+                                <h2>Admin Actions</h2>
+                            </div>
+                        </div>
+                        <div id="audit-list" class="timeline-list"></div>
+                    </article>
+                </section>
+
+                <section class="admin-grid two-col" id="growth">
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">Audience analytics</span>
+                                <h2>Insights</h2>
+                            </div>
+                        </div>
+                        <div class="insight-grid" id="audience-grid"></div>
+                    </article>
+
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">Growth tools</span>
+                                <h2>Notifications, Campaigns, Social Listening</h2>
+                            </div>
+                        </div>
+                        <div class="growth-board" id="growth-board"></div>
+                    </article>
+                </section>
+
+                <section class="admin-grid three-col">
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">Content management</span>
+                                <h2>Stories and Reels</h2>
+                            </div>
+                        </div>
+                        <div id="content-list" class="compact-list"></div>
+                    </article>
+
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">Music and copyright</span>
+                                <h2>Rights Center</h2>
+                            </div>
+                        </div>
+                        <div id="copyright-list" class="compact-list"></div>
+                    </article>
+
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">AI tools</span>
+                                <h2>Captions and Hashtags</h2>
+                            </div>
+                        </div>
+                        <div class="generator-box">
+                            <textarea id="caption-input" placeholder="Describe a campaign, post, reel, or creator niche"></textarea>
+                            <button class="btn-primary" id="generate-caption"><i class="fa fa-wand-magic-sparkles"></i> Generate</button>
+                            <div id="caption-output" class="generated-output">#DomiXCreators #ViralNow #WatchMore</div>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="admin-grid three-col" id="enterprise">
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">Multi-language</span>
+                                <h2>Regions</h2>
+                            </div>
+                        </div>
+                        <div id="language-list" class="compact-list"></div>
+                    </article>
+
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">Feature toggles</span>
+                                <h2>Experiments</h2>
+                            </div>
+                        </div>
+                        <div id="feature-list" class="toggle-list"></div>
+                    </article>
+
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">Cloud and API</span>
+                                <h2>Infrastructure</h2>
+                            </div>
+                        </div>
+                        <div id="infra-list" class="compact-list"></div>
+                    </article>
+                </section>
+
+                <section class="admin-grid two-col">
+                    <article class="admin-panel glass-card">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">Extra advanced features</span>
+                                <h2>DomiX Labs</h2>
+                            </div>
+                        </div>
+                        <div class="labs-grid" id="labs-grid"></div>
+                    </article>
+
+                    <article class="admin-panel glass-card" id="assistant">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">AI admin assistant</span>
+                                <h2>Ops Copilot</h2>
+                            </div>
+                        </div>
+                        <div class="assistant-feed" id="assistant-feed"></div>
+                        <div class="assistant-input">
+                            <input id="assistant-prompt" type="text" placeholder="Ask for risk summary, viral prediction, or moderation action">
+                            <button id="assistant-send" class="btn-primary"><i class="fa fa-paper-plane"></i></button>
+                        </div>
+                    </article>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Admin auth guard for static admin.html
+        // Redirect if no JWT, or if role is not admin/manager.
+        (function () {
+            const token = localStorage.getItem('token') || localStorage.getItem('domix_token');
+            const rawUser = localStorage.getItem('user') || localStorage.getItem('domix_user');
+            let user = null;
+            try { user = rawUser ? JSON.parse(rawUser) : null; } catch (e) { user = null; }
+
+            const role = user?.role;
+            const allowed = ['admin', 'moderator', 'moderator']; // keep flexible
+
+            if (!token || !role) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            if (!allowed.includes(role) && role !== 'moderator') {
+                window.location.href = 'login.html';
+            }
+        })();
+    </script>
+    <script src="js/admin.js"></script>
+</body>
+
+
+</html>
+
